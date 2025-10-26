@@ -1,0 +1,70 @@
+# 忽略配置文件（包含敏感信息）
+appsettings.json
+appsettings.*.json
+
+# Visual Studio 生成的文件
+bin/
+obj/
+.vs/
+
+# 用户特定文件
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# 构建结果
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# NuGet 包
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# 测试结果
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# 日志文件
+*.log
+Log/
+Logs/
+
+# 临时文件
+*.tmp
+*.temp
+*~
+
+# Windows 系统文件
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 发布配置文件
+*.pubxml
+*.pubxml.user
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+Data/
+
+# 备份文件
+Backup/
+
+# 配置文件
+Config/
+*.config
