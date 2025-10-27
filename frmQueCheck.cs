@@ -173,15 +173,15 @@ public partial class frmQueCheck : Form
             bool isFullScan = rbFullScan.Checked;
             DateTime? startTime = isFullScan ? null : dtpStartTime.Value;
             DateTime? endTime = isFullScan ? null : dtpEndTime.Value;
-            int startPage = (int)nudStartPage.Value; // 获取用户选择的起始页
+            int startQueId = (int)nudStartQueId.Value; // 获取用户选择的起始试题ID
             
-            _log.Info("开始检测 - 模式: {0}, 起始页: {1}", 
-                isFullScan ? "全量扫描" : "时间范围", startPage);
+            _log.Info("开始检测 - 模式: {0}, 起始试题ID: {1}", 
+                isFullScan ? "全量扫描" : "时间范围", startQueId);
             
             // 执行检测
             _detectionTask = Task.Run(async () =>
             {
-                return await _detectionService.GetAbnormalQuestionIdsAsync(startTime, endTime, isFullScan, startPage);
+                return await _detectionService.GetAbnormalQuestionIdsAsync(startTime, endTime, isFullScan, startQueId);
             });
             
             // 等待检测完成，同时支持暂停
@@ -441,6 +441,46 @@ public partial class frmQueCheck : Form
     {
         // 直接等待任务完成，暂停逻辑已在AbnormalDetectionService内部实现
         return await detectionTask;
+    }
+    
+    /// <summary>
+    /// 导入错题文件按钮点击事件
+    /// </summary>
+    private async void btnImportErrQue_Click(object sender, EventArgs e)
+    {
+        _log.Info("用户点击导入错题文件按钮");
+        
+        try
+        {
+            btnImportErrQue.Enabled = false;
+            lblProgress.Text = "正在导入错题文件...";
+            
+            var result = await Task.Run(() => ErrQueImportService.ImportErrQueFiles());
+            
+            if (result.ErrorCount > 0)
+            {
+                MessageBox.Show($"导入完成，但有错误：\n成功导入：{result.SuccessCount} 个\n跳过重复：{result.SkippedCount} 个\n错误：{result.ErrorCount} 个\n\n错误信息：{string.Join("\n", result.ErrorMessages)}", 
+                    "导入结果", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                MessageBox.Show($"导入完成！\n成功导入：{result.SuccessCount} 个\n跳过重复：{result.SkippedCount} 个", 
+                    "导入成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
+            lblProgress.Text = $"错题文件导入完成，成功导入 {result.SuccessCount} 个试题ID";
+            _log.Info("错题文件导入完成，成功：{0}，跳过：{1}，错误：{2}", result.SuccessCount, result.SkippedCount, result.ErrorCount);
+        }
+        catch (Exception ex)
+        {
+            _log.Error("导入错题文件时发生异常：{0}", ex.Message);
+            MessageBox.Show($"导入错题文件时发生错误：{ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblProgress.Text = "导入错题文件失败";
+        }
+        finally
+        {
+            btnImportErrQue.Enabled = true;
+        }
     }
     
     /// <summary>

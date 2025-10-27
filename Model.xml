@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <EntityModel xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:schemaLocation="https://newlifex.com https://newlifex.com/Model202509.xsd" Version="9.0.0" Document="https://newlifex.com/xcode/model" xmlns="https://newlifex.com/Model202509.xsd">
   <Option>
     <!--类名模板。其中{name}替换为Table.Name，如{name}Model/I{name}Dto等-->
@@ -72,6 +72,14 @@
       </Columns>
       <Indexes>
         <Index Columns="que_id,option_id" Unique="True" />
+      </Indexes>
+    </Table>
+    <Table Name="TempErrQue" TableName="temp_err_que" Description="错题表">
+      <Columns>
+        <Column Name="QueId" ColumnName="que_id" DataType="Int32" Description="试题id" />
+      </Columns>
+      <Indexes>
+        <Index Columns="que_id" Unique="True" />
       </Indexes>
     </Table>
   </Tables>

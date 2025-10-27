@@ -131,28 +131,28 @@ partial class frmQueCheck
         this.dtpEndTime.CustomFormat = "yyyy-MM-dd HH:mm:ss";
         this.dtpEndTime.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
         
-        // 起始页标签和输入框
-        this.lblStartPage = new System.Windows.Forms.Label();
-        this.lblStartPage.Text = "起始页：";
-        this.lblStartPage.Location = new System.Drawing.Point(200, 40);
-        this.lblStartPage.Size = new System.Drawing.Size(60, 25);
-        this.lblStartPage.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
-        this.lblStartPage.ForeColor = System.Drawing.Color.FromArgb(52, 73, 94);
+        // 起始试题ID标签和输入框
+        this.lblStartQueId = new System.Windows.Forms.Label();
+        this.lblStartQueId.Text = "起始试题ID：";
+        this.lblStartQueId.Location = new System.Drawing.Point(200, 40);
+        this.lblStartQueId.Size = new System.Drawing.Size(80, 25);
+        this.lblStartQueId.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+        this.lblStartQueId.ForeColor = System.Drawing.Color.FromArgb(52, 73, 94);
         
-        this.nudStartPage = new System.Windows.Forms.NumericUpDown();
-        this.nudStartPage.Location = new System.Drawing.Point(260, 37);
-        this.nudStartPage.Size = new System.Drawing.Size(80, 25);
-        this.nudStartPage.Minimum = 1;
-        this.nudStartPage.Maximum = 999999;
-        this.nudStartPage.Value = 1;
-        this.nudStartPage.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+        this.nudStartQueId = new System.Windows.Forms.NumericUpDown();
+        this.nudStartQueId.Location = new System.Drawing.Point(280, 37);
+        this.nudStartQueId.Size = new System.Drawing.Size(80, 25);
+        this.nudStartQueId.Minimum = 1;
+        this.nudStartQueId.Maximum = 999999999;
+        this.nudStartQueId.Value = 1;
+        this.nudStartQueId.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
         
-        this.lblPageHint = new System.Windows.Forms.Label();
-        this.lblPageHint.Text = "(默认从第1页开始)";
-        this.lblPageHint.Location = new System.Drawing.Point(350, 40);
-        this.lblPageHint.Size = new System.Drawing.Size(120, 25);
-        this.lblPageHint.Font = new System.Drawing.Font("Microsoft YaHei UI", 8F);
-        this.lblPageHint.ForeColor = System.Drawing.Color.FromArgb(127, 140, 141);
+        this.lblQueIdHint = new System.Windows.Forms.Label();
+        this.lblQueIdHint.Text = "(0表示从最小ID开始)";
+        this.lblQueIdHint.Location = new System.Drawing.Point(370, 40);
+        this.lblQueIdHint.Size = new System.Drawing.Size(130, 25);
+        this.lblQueIdHint.Font = new System.Drawing.Font("Microsoft YaHei UI", 8F);
+        this.lblQueIdHint.ForeColor = System.Drawing.Color.FromArgb(127, 140, 141);
         
         // 开始检测按钮
         this.btnStart = new System.Windows.Forms.Button();
@@ -246,6 +246,18 @@ partial class frmQueCheck
         this.pnlButtons.Size = new System.Drawing.Size(1020, 50);
         this.pnlButtons.BackColor = System.Drawing.Color.White;
         
+        // 导入错题按钮
+        this.btnImportErrQue = new System.Windows.Forms.Button();
+        this.btnImportErrQue.Text = "📥 导入错题文件";
+        this.btnImportErrQue.Location = new System.Drawing.Point(600, 10);
+        this.btnImportErrQue.Size = new System.Drawing.Size(140, 35);
+        this.btnImportErrQue.BackColor = System.Drawing.Color.FromArgb(46, 204, 113);
+        this.btnImportErrQue.ForeColor = System.Drawing.Color.White;
+        this.btnImportErrQue.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Bold);
+        this.btnImportErrQue.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this.btnImportErrQue.FlatAppearance.BorderSize = 0;
+        this.btnImportErrQue.Cursor = System.Windows.Forms.Cursors.Hand;
+        
         // 清空按钮
         this.btnClear = new System.Windows.Forms.Button();
         this.btnClear.Text = "🗑 清空列表";
@@ -276,9 +288,9 @@ partial class frmQueCheck
         
         this.grpDetectionMode.Controls.Add(this.rbFullScan);
         this.grpDetectionMode.Controls.Add(this.rbTimeRange);
-        this.grpDetectionMode.Controls.Add(this.lblStartPage);
-        this.grpDetectionMode.Controls.Add(this.nudStartPage);
-        this.grpDetectionMode.Controls.Add(this.lblPageHint);
+        this.grpDetectionMode.Controls.Add(this.lblStartQueId);
+        this.grpDetectionMode.Controls.Add(this.nudStartQueId);
+        this.grpDetectionMode.Controls.Add(this.lblQueIdHint);
         this.grpDetectionMode.Controls.Add(this.lblStartTime);
         this.grpDetectionMode.Controls.Add(this.dtpStartTime);
         this.grpDetectionMode.Controls.Add(this.lblEndTime);
@@ -294,6 +306,7 @@ partial class frmQueCheck
         this.pnlResults.Controls.Add(this.lblAbnormalList);
         this.pnlResults.Controls.Add(this.lstAbnormalQuestions);
         
+        this.pnlButtons.Controls.Add(this.btnImportErrQue);
         this.pnlButtons.Controls.Add(this.btnClear);
         this.pnlButtons.Controls.Add(this.btnExport);
         
@@ -310,6 +323,7 @@ partial class frmQueCheck
         this.rbTimeRange.CheckedChanged += new System.EventHandler(this.rbTimeRange_CheckedChanged);
         this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
         this.btnPause.Click += new System.EventHandler(this.btnPause_Click);
+        this.btnImportErrQue.Click += new System.EventHandler(this.btnImportErrQue_Click);
         this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
         this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
     }
@@ -330,9 +344,9 @@ partial class frmQueCheck
     private System.Windows.Forms.DateTimePicker dtpStartTime;
     private System.Windows.Forms.Label lblEndTime;
     private System.Windows.Forms.DateTimePicker dtpEndTime;
-    private System.Windows.Forms.Label lblStartPage;
-    private System.Windows.Forms.NumericUpDown nudStartPage;
-    private System.Windows.Forms.Label lblPageHint;
+    private System.Windows.Forms.Label lblStartQueId;
+    private System.Windows.Forms.NumericUpDown nudStartQueId;
+    private System.Windows.Forms.Label lblQueIdHint;
     private System.Windows.Forms.Button btnStart;
     private System.Windows.Forms.Button btnPause;
     private System.Windows.Forms.ProgressBar progressBar;
@@ -341,6 +355,7 @@ partial class frmQueCheck
     private System.Windows.Forms.Label lblAbnormalList;
     private System.Windows.Forms.Label lblErrorCount;
     private System.Windows.Forms.Label lblElapsedTime;
+    private System.Windows.Forms.Button btnImportErrQue;
     private System.Windows.Forms.Button btnExport;
     private System.Windows.Forms.Button btnClear;
 }
