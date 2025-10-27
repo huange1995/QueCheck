@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Microsoft.Extensions.Configuration;
 using NewLife.Log;
 
@@ -32,6 +34,9 @@ namespace QueContentCheck.Services
                 _log.Info("批处理大小: {0}", BatchSize);
                 _log.Info("请求超时时间: {0}秒", RequestTimeout);
                 _log.Info("导出目录: {0}", ExportDirectory);
+                _log.Info("批次大小: {0}", BatchSize);
+                _log.Info("URL并发数: {0}, 处理模式: 游标单线程+高并发URL检测", MaxUrlConcurrency);
+                _log.Info("预估总记录数: {0}", EstimatedTotalCount);
             }
             catch (Exception ex)
             {
@@ -79,6 +84,72 @@ namespace QueContentCheck.Services
                 var directory = _configuration["AppSettings:ExportDirectory"];
                 var result = string.IsNullOrEmpty(directory) ? "Exports" : directory;
                 _log.Debug("获取导出目录配置: {0}", result);
+                return result;
+            }
+        }
+        
+        /// <summary>
+        /// 页面并发处理数量
+        /// </summary>
+        public static int MaxPageConcurrency
+        {
+            get
+            {
+                var concurrency = _configuration["AppSettings:MaxPageConcurrency"];
+                var result = int.TryParse(concurrency, out var value) ? value : 3;
+                _log.Debug("获取页面并发数配置: {0}", result);
+                return result;
+            }
+        }
+        
+        /// <summary>
+        /// URL并发检测数量
+        /// </summary>
+        public static int MaxUrlConcurrency
+        {
+            get
+            {
+                var concurrency = _configuration["AppSettings:MaxUrlConcurrency"];
+                var result = int.TryParse(concurrency, out var value) ? value : 15;
+                _log.Debug("获取URL并发数配置: {0}", result);
+                return result;
+            }
+        }
+        
+        /// <summary>
+        /// 预估总记录数（用于进度计算）
+        /// </summary>
+        public static int EstimatedTotalCount
+        {
+            get
+            {
+                var totalCount = _configuration["AppSettings:EstimatedTotalCount"];
+                var result = int.TryParse(totalCount, out var value) ? value : 5000000;
+                _log.Debug("获取预估总记录数配置: {0}", result);
+                return result;
+            }
+        }
+        
+        /// <summary>
+        /// 可信域名列表（这些域名的资源默认为可访问，不需要检测）
+        /// </summary>
+        public static string[] TrustedDomains
+        {
+            get
+            {
+                var section = _configuration.GetSection("AppSettings:TrustedDomains");
+                var domains = new List<string>();
+                
+                foreach (var child in section.GetChildren())
+                {
+                    if (!string.IsNullOrEmpty(child.Value))
+                    {
+                        domains.Add(child.Value);
+                    }
+                }
+                
+                var result = domains.ToArray();
+                _log.Debug("获取可信域名配置: {0}", string.Join(", ", result));
                 return result;
             }
         }
