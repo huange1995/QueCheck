@@ -144,8 +144,9 @@ namespace QueContentCheck.Services
         /// <param name="startTime">开始时间</param>
         /// <param name="endTime">结束时间</param>
         /// <param name="isFullScan">是否全量扫描</param>
+        /// <param name="startPage">起始页码（默认为1）</param>
         /// <returns>异常试题ID列表</returns>
-        public async Task<List<int>> GetAbnormalQuestionIdsAsync(DateTime? startTime, DateTime? endTime, bool isFullScan)
+        public async Task<List<int>> GetAbnormalQuestionIdsAsync(DateTime? startTime, DateTime? endTime, bool isFullScan, int startPage = 1)
         {
             var abnormalIds = new HashSet<int>();
             
@@ -175,23 +176,22 @@ namespace QueContentCheck.Services
                 // 使用配置的批处理大小作为分页大小
                 var pageSize = AppSettingsService.BatchSize;
                 var processedCount = 0;
-                var pageIndex = 1;
+                var pageIndex = Math.Max(1, startPage); // 确保起始页至少为1
+                
+                _log.Info("从第 {0} 页开始检测，每页 {1} 条记录", pageIndex, pageSize);
                 
                 while (true)
                 {
                     // 检查取消令牌
                     _cancellationTokenSource.Token.ThrowIfCancellationRequested();
-                    // 创建分页参数，按修改时间升序排序
-                    var pageParameter = new PageParameter
-                    {
-                        PageIndex = pageIndex,
-                        PageSize = pageSize
-                    };
                     
-                    // 分页查询数据
+                    // 计算起始行索引（避免使用PageParameter，防止自动调用LongCount）
+                    var startRowIndex = (pageIndex - 1) * pageSize;
+                    
+                    // 使用startRowIndex和maximumRows进行分页查询，避免自动LongCount调用
                     var queContents = isFullScan 
-                        ? QueContent.FindAll(null, pageParameter)
-                        : QueContent.FindAll(whereExpression, pageParameter);
+                        ? QueContent.FindAll(null, "que_id", null, startRowIndex, pageSize)
+                        : QueContent.FindAll(whereExpression, "que_id", null, startRowIndex, pageSize);
                     
                     // 如果没有更多数据，退出循环
                     if (queContents == null || queContents.Count == 0)

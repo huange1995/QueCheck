@@ -131,6 +131,29 @@ partial class frmQueCheck
         this.dtpEndTime.CustomFormat = "yyyy-MM-dd HH:mm:ss";
         this.dtpEndTime.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
         
+        // 起始页标签和输入框
+        this.lblStartPage = new System.Windows.Forms.Label();
+        this.lblStartPage.Text = "起始页：";
+        this.lblStartPage.Location = new System.Drawing.Point(200, 40);
+        this.lblStartPage.Size = new System.Drawing.Size(60, 25);
+        this.lblStartPage.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+        this.lblStartPage.ForeColor = System.Drawing.Color.FromArgb(52, 73, 94);
+        
+        this.nudStartPage = new System.Windows.Forms.NumericUpDown();
+        this.nudStartPage.Location = new System.Drawing.Point(260, 37);
+        this.nudStartPage.Size = new System.Drawing.Size(80, 25);
+        this.nudStartPage.Minimum = 1;
+        this.nudStartPage.Maximum = 999999;
+        this.nudStartPage.Value = 1;
+        this.nudStartPage.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+        
+        this.lblPageHint = new System.Windows.Forms.Label();
+        this.lblPageHint.Text = "(默认从第1页开始)";
+        this.lblPageHint.Location = new System.Drawing.Point(350, 40);
+        this.lblPageHint.Size = new System.Drawing.Size(120, 25);
+        this.lblPageHint.Font = new System.Drawing.Font("Microsoft YaHei UI", 8F);
+        this.lblPageHint.ForeColor = System.Drawing.Color.FromArgb(127, 140, 141);
+        
         // 开始检测按钮
         this.btnStart = new System.Windows.Forms.Button();
         this.btnStart.Text = "▶ 开始检测";
@@ -253,6 +276,9 @@ partial class frmQueCheck
         
         this.grpDetectionMode.Controls.Add(this.rbFullScan);
         this.grpDetectionMode.Controls.Add(this.rbTimeRange);
+        this.grpDetectionMode.Controls.Add(this.lblStartPage);
+        this.grpDetectionMode.Controls.Add(this.nudStartPage);
+        this.grpDetectionMode.Controls.Add(this.lblPageHint);
         this.grpDetectionMode.Controls.Add(this.lblStartTime);
         this.grpDetectionMode.Controls.Add(this.dtpStartTime);
         this.grpDetectionMode.Controls.Add(this.lblEndTime);
@@ -304,6 +330,9 @@ partial class frmQueCheck
     private System.Windows.Forms.DateTimePicker dtpStartTime;
     private System.Windows.Forms.Label lblEndTime;
     private System.Windows.Forms.DateTimePicker dtpEndTime;
+    private System.Windows.Forms.Label lblStartPage;
+    private System.Windows.Forms.NumericUpDown nudStartPage;
+    private System.Windows.Forms.Label lblPageHint;
     private System.Windows.Forms.Button btnStart;
     private System.Windows.Forms.Button btnPause;
     private System.Windows.Forms.ProgressBar progressBar;

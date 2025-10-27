@@ -173,11 +173,15 @@ public partial class frmQueCheck : Form
             bool isFullScan = rbFullScan.Checked;
             DateTime? startTime = isFullScan ? null : dtpStartTime.Value;
             DateTime? endTime = isFullScan ? null : dtpEndTime.Value;
+            int startPage = (int)nudStartPage.Value; // 获取用户选择的起始页
+            
+            _log.Info("开始检测 - 模式: {0}, 起始页: {1}", 
+                isFullScan ? "全量扫描" : "时间范围", startPage);
             
             // 执行检测
             _detectionTask = Task.Run(async () =>
             {
-                return await _detectionService.GetAbnormalQuestionIdsAsync(startTime, endTime, isFullScan);
+                return await _detectionService.GetAbnormalQuestionIdsAsync(startTime, endTime, isFullScan, startPage);
             });
             
             // 等待检测完成，同时支持暂停
